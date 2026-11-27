@@ -69,6 +69,89 @@ area. **Leverage is in the main channel, not at the top of the catchment: three 
 at the head intercept 9% of the bowl between them.** The instinct to build small and
 high is the expensive way to catch very little.*
 
+### Which contour to build on, and what the cut does to the wetness index
+
+![Nine working contours on the 1 m surface](docs/contour_siting.png)
+
+*The 46.8 ha title with nine candidate lines, the priority three heavy. Yellow markers
+are the 32 places a contour crosses a ridge — the only places a spillway belongs.*
+
+Five things decide whether a contour line is worth building on, and they travel to any
+property: it crosses **saddles**, water can spill through them in a flood; it has
+**length inside the boundary**, which is the only length you can build; it catches
+**several creek branches** rather than one; it meets a creek where that creek
+**arrives on or leaves** the property; and successive lines sit about **40 m apart**
+vertically. `score_levels` measures the first four and `select_levels` applies the
+fifth as a constraint.
+
+Scoring the nine candidates above separates them sharply. **981 m carries 1227 m of
+line inside the boundary, two saddles and five creek branches; 1192 m scores zero on
+every criterion** and survives only because someone liked the look of it. Weight the
+boundary crossings by contributing **area**, not count: one level here clips eight
+rills of 0.5–4.6 ha and outranks, on a naive count, the level that catches a single
+9.6 ha creek.
+
+The 40 m rule is worth stating as a constraint rather than a preference, because it
+can be **incompatible with keeping two lines you want**. Two levels 21 m apart cannot
+both survive it, and no reshuffle of the others saves them.
+
+#### A fixed elevation does nothing
+
+![Four ways of stamping a contour into a DEM](docs/contour_stamp_test.png)
+
+*Flow paths over a synthetic 20% plane. Setting the contour cells to a constant height
+leaves every path crossing exactly where it crossed before.*
+
+The intuitive edit — give every cell on the contour the same elevation — moves water
+**0.0 m sideways**. A one-cell flat strip is not a barrier, because the steepest
+descent out of a flat cell is still downslope. A raised bank moves flow 118 m along
+the line and a graded cut 178 m, and both work by **elevation difference from their
+neighbours**, which is why `stamp_contour` takes offsets from local ground.
+
+Two traps follow. A **dead-level crest** is not buildable on steep ground: holding the
+crest at a constant elevation on a 53% median slope needs a median 1.25 m of fill and
+leaves the earthwork 574 m³ short over 0.8 km. Referencing both the cut and the spoil
+to *local* ground instead is balanced by construction — 1738 m³ against 2004 m³ over
+5.8 km here. And a **level cut has no direction the model can know**: which way water
+runs along it is decided by the depression fill breaking a tie. Dead-level contours
+genuinely do run both ways in the field depending on rain and saturation, so grade the
+model both ways and carry the pair rather than trusting one.
+
+#### What it actually changes
+
+![Wetness index before and after](docs/twi_before_after.png)
+
+*5.8 km of 30 cm cut and bank on the nine lines, routed at 1 m.*
+
+Median ln(a/tanβ) over the title goes 5.06 → 4.96 and the share of ground above 8 goes
+5.2% → 5.1%. Away from the 0.28 ha of new ponded ground the median change is **exactly
+zero**, with p5 −1.30 and p95 +0.43, and 15% of the title moves by more than 0.5.
+
+**Read the negative side carefully, because it is easy to misread as harm.** The `a` in
+ln(a/tanβ) is *surface* contributing area, so intercepting runoff on a contour removes
+that area from the cells below and the index records it as drying. That is the works
+doing their job, not damage: the index has no infiltration term, so water held in a
+swale leaves the accounting entirely instead of recharging the soil beneath and moving
+on downslope as subsurface flow. **A steady-state wetness index cannot answer a
+soil-water question** — it knows slope and upslope area and nothing else.
+
+The soil-water sizing is a different and more useful calculation. Each metre of a
+1 m × 0.3 m swale holds **300 L** and empties into the profile in **5.0–7.4 hours**,
+the two ends being the measured Ksat of the upper forest (60.6 mm/h) and of the
+woodland (40.6 mm/h). Against a median specific contributing area of 34 m² per metre of
+contour (p95 353), a single storm delivers 325 L/m on wettable soil and 1213 L/m if
+the litter is repellent — so **53% to 85% of the line fills and spills**. These
+structures are therefore infiltration devices that are overwhelmed by the big events,
+not storages that capture them, and sizing them belongs to an event water balance
+rather than to a terrain index.
+
+> A note on resolution. The 1 m surface here is rebuilt from a point cloud in which
+> **63% of 1 m cells carry no ground return at all**. It adds no terrain detail over a
+> 3 m build; it exists because a 30 cm structure cannot be imposed on a 3 m cell. Nor
+> can it be built fine and averaged down — the same earthwork offset 0, 1 and 2 m from
+> a 3 m grid keeps 0.93, 0.40 and 0.53 m of its 1.10 m relief.
+
+
 ## Methods
 
 The conventions this package enforces, the traps it exists to prevent, and what it

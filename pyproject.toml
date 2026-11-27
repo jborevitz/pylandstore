@@ -11,7 +11,8 @@ license = {text = "MIT"}
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "pandas>=2.0"]
+contours = ["scikit-image>=0.21"]
+test = ["pytest>=7", "pandas>=2.0", "scikit-image>=0.21"]
 
 [tool.setuptools.packages.find]
 include = ["pylandstore*"]
