@@ -1,17 +1,25 @@
 # pylandstore
 
-**Where to keep water on sloping land, and what it costs to move it uphill.**
+**The earthworks: where to cut, what shape, and what it costs.**
 
-Catching water is the easy part. Keeping it is harder than most people expect,
-because the same atmospheric demand that dries a paddock also empties a dam — and on
+Contours, weirs, ponds, spillways and walking trails — the geometry of intervention on
+sloping land, and the cut-and-fill arithmetic that says whether a line can actually be
+built. Catching water is the easy part. Keeping it is harder than most people expect,
+because the same atmospheric demand that dries a paddock also empties a dam, and on
 steep ground the shape a storage is forced into makes the difference between losing a
 tenth of it a year and losing all of it.
 
-This package handles the geometry and the energy: how deep a given volume sits on a
-given grade, how much surface it is forced to expose, what that surface loses to
-evaporation over a year, where along a channel a weir intercepts the most catchment,
-and what it costs in lifting energy or solar panels to raise water to where it is
-wanted.
+This package handles the geometry and the energy: what section fits a given ground
+slope, how much cut and fill a line implies, how deep a given volume sits on a given
+grade, how much surface that forces it to expose, what the surface loses to evaporation
+over a year, where along a channel a weir intercepts the most catchment, and what it
+costs in lifting energy or solar panels to raise water to where it is wanted.
+
+**It stops at the specified earthwork.** Whether a cut actually wets the ground below
+it is a water question, answered by [`pychannelform`](https://github.com/jborevitz/pychannelform)
+for surface routing and [`pysoilwater`](https://github.com/jborevitz/pysoilwater) for
+what the soil will accept and hold. This repo can show you the cut; it cannot tell you
+whether the cut works.
 
 It is the end of the chain, and it reuses the front of it: the evaporative demand
 that drives the loss estimates is the same per-cell field computed in
@@ -21,7 +29,7 @@ weir siting ranks come from
 
 ## Where this sits
 
-Six small packages, one chain. Each does one thing and each is useful on its own.
+Seven small packages, one chain. Each does one thing and each is useful on its own.
 
 | package | reads | gives you |
 |---|---|---|
